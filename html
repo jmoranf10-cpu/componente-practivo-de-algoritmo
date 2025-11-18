@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Contador de Palabras Artesanal</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        textarea { width: 100%; height: 100px; margin-bottom: 10px; }
+        .resultado { font-weight: bold; color: #007bff; }
+    </style>
+</head>
+<body>
+
+    <h3>Editor de Texto Simple</h3>
+    <p>Escribe tu texto abajo:</p>
+    
+    <textarea id="textoUsuario" placeholder="Escribe aquí..."></textarea>
+    <br>
+    <button onclick="analizarTexto()">Contar Palabras</button>
+    
+    <p id="salida" class="resultado"></p>
+
+    <script>
+        function analizarTexto() {
+            // 1. Obtener el texto del textarea
+            var texto = document.getElementById("textoUsuario").value;
+            
+            // Llamamos a nuestra función lógica
+            var numeroPalabras = contarPalabras(texto);
+            
+            // Mostrar resultado
+            document.getElementById("salida").innerText = "Número de palabras: " + numeroPalabras;
+        }
+
+        // --- FUNCIÓN LÓGICA PRINCIPAL ---
+        function contarPalabras(texto) {
+            var contador = 0;
+            var estoyEnPalabra = false; // Esta "bandera" es el truco clave
+
+            // Recorremos el texto carácter por carácter usando un ciclo for y .length
+            for (var i = 0; i < texto.length; i++) {
+                var caracter = texto[i];
+
+                // Verificamos si el caracter actual es un separador (espacio o salto de línea)
+                if (caracter === " " || caracter === "\n") {
+                    // Si encontramos un espacio, ya no estamos dentro de una palabra
+                    estoyEnPalabra = false; 
+                } else {
+                    // Si el caracter NO es un espacio (es una letra, número, signo, etc.)
+                    
+                    // Si antes NO estábamos en una palabra, significa que acabamos de empezar una nueva
+                    if (estoyEnPalabra === false) {
+                        contador++; // ¡Contamos una nueva palabra!
+                        estoyEnPalabra = true; // Marcamos que estamos dentro de una palabra
+                    }
+                }
+            }
+
+            return contador;
+        }
+    </script>
+
+</body>
+</html>
+
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Contador de Signos</title>
+</head>
+<body>
+
+    <h3>Prueba de Signos de Puntuación</h3>
+    <p>Escribe texto con puntos, comas o signos:</p>
+    
+    <textarea id="miTexto" style="width: 100%; height: 100px;">Hola, mundo!</textarea>
+    <br><br>
+    
+    <button onclick="contar()">Contar Signos</button>
+    
+    <h2 id="resultado">Resultado: 0</h2>
+
+    <script>
+        function contar() {
+            // 1. Obtener el texto
+            var texto = document.getElementById("miTexto").value;
+            
+            // 2. Lista de signos permitidos
+            // He agregado las comillas curvas “” por si acaso tu teclado las usa
+            var signos = ".,;:!?¿¡\"“”"; 
+            
+            var totalSignos = 0;
+
+            // 3. Ciclo Principal: Recorre tu texto letra por letra
+            for (var i = 0; i < texto.length; i++) {
+                var letraActual = texto[i];
+
+                // 4. Ciclo Secundario: Compara la letra con cada signo de la lista
+                for (var j = 0; j < signos.length; j++) {
+                    
+                    // Si la letra actual es igual a uno de los signos...
+                    if (letraActual === signos[j]) {
+                        totalSignos++; // Sumamos 1
+                        
+                        // Esto imprime en la consola (F12) qué encontró. Útil para verificar.
+                        console.log("Encontré un signo: " + letraActual);
+                    }
+                }
+            }
+
+            // 5. Mostrar el resultado final
+            document.getElementById("resultado").innerText = "Resultado: " + totalSignos;
+        }
+    </script>
+
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Analizador de Texto Completo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+            text-align: center;
+        }
+        /* ESTILO PARA QUE LA CAJA SE VEA SÍ O SÍ */
+        textarea {
+            width: 80%;
+            height: 150px;
+            border: 3px solid #007bff; /* Borde azul grueso */
+            padding: 10px;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 14px;
+            cursor: pointer;
+            margin: 5px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover { background-color: #218838; }
+        .resultado {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-top: 20px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            background-color: white;
+        }
+    </style>
+</head>
+<body>
+
+
+
+    <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 3: Vocales</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; text-align: center; }
+        textarea { width: 80%; height: 100px; font-size: 18px; padding: 10px; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; background: #007bff; color: white; border: none; }
+        .resultado { font-size: 24px; color: #28a745; margin-top: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h2>3. Contar Vocales</h2>
+    <p>Prueba con la palabra: <strong>Educación</strong></p>
+    
+    <textarea id="entradaTexto">Educación</textarea>
+    <br><br>
+    <button onclick="contarLasVocales()">Contar Vocales</button>
+    
+    <div id="salida" class="resultado"></div>
+
+    <script>
+        function contarLasVocales() {
+            // 1. Obtener el texto
+            var texto = document.getElementById("entradaTexto").value;
+            
+            // 2. Definir qué es una vocal (incluyendo tildes para que "Educación" funcione)
+            var listaVocales = "aeiouAEIOUáéíóúÁÉÍÓÚ";
+            
+            var contador = 0;
+
+            // 3. Recorrer el texto letra por letra
+            for (var i = 0; i < texto.length; i++) {
+                var letraActual = texto[i];
+
+                // 4. Verificar si la letra actual está en nuestra lista de vocales
+                for (var j = 0; j < listaVocales.length; j++) {
+                    
+                    if (letraActual === listaVocales[j]) {
+                        contador++; // Si coincide, sumamos 1
+                        break; // Ya encontramos que es vocal, pasamos a la siguiente letra del texto
+                    }
+                    
+                }
+            }
+
+            // 5. Mostrar el resultado
+            document.getElementById("salida").innerText = "Cantidad de vocales: " + contador;
+        }
+    </script>
+
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 4: Consonantes</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; text-align: center; }
+        textarea { width: 80%; height: 100px; font-size: 18px; padding: 10px; border: 2px solid #333; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; background: #6f42c1; color: white; border: none; }
+        .resultado { font-size: 24px; color: #6f42c1; margin-top: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h2>4. Contar Consonantes</h2>
+    <p>Prueba con la palabra: <strong>Hola</strong></p>
+    
+    <textarea id="cajaTexto">Hola</textarea>
+    <br><br>
+    <button onclick="contarConsonantes()">Contar Consonantes</button>
+    
+    <div id="salida" class="resultado">Resultado: 0</div>
+
+    <script>
+        function contarConsonantes() {
+            // 1. Obtener el texto
+            var texto = document.getElementById("cajaTexto").value;
+            
+            // 2. Lista de TODAS las consonantes (minúsculas y mayúsculas)
+            // Incluimos la 'ñ' y 'Ñ' que son comunes en español.
+            var consonantes = "bcdfghjklmnñpqrstvwxyzBCDFGHJKLMNÑPQRSTVWXYZ";
+            
+            var contador = 0;
+
+            // 3. Ciclo Principal: Recorre tu texto letra por letra
+            for (var i = 0; i < texto.length; i++) {
+                var letraDelTexto = texto[i];
+
+                // 4. Ciclo Secundario: Busca si la letra actual está en la lista de consonantes
+                for (var j = 0; j < consonantes.length; j++) {
+                    
+                    if (letraDelTexto === consonantes[j]) {
+                        contador++; // ¡Es una consonante!
+                        break; // Ya la encontramos, pasamos a la siguiente letra
+                    }
+                    
+                }
+            }
+
+            // 5. Mostrar el resultado
+            document.getElementById("salida").innerText = "Cantidad de consonantes: " + contador;
+        }
+    </script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 5: Dígitos</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; text-align: center; }
+        textarea { width: 80%; height: 100px; font-size: 18px; padding: 10px; border: 2px solid #007bff; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; background: #ff9800; color: white; border: none; }
+        .resultado { font-size: 24px; color: #e65100; margin-top: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h2>5. Contar Dígitos</h2>
+    <p>Prueba con: <strong>Mi clave es 1234</strong></p>
+    
+    <textarea id="entradaNumeros">Mi clave es 1234</textarea>
+    <br><br>
+    <button onclick="contarNumeros()">Contar Dígitos</button>
+    
+    <div id="salida" class="resultado">Resultado: 0</div>
+
+    <script>
+        function contarNumeros() {
+            // 1. Obtener el texto
+            var texto = document.getElementById("entradaNumeros").value;
+            
+            // 2. Lista de referencia: Solo los números del 0 al 9
+            var digitos = "0123456789";
+            
+            var contador = 0;
+
+            // 3. Recorrer el texto carácter por carácter
+            for (var i = 0; i < texto.length; i++) {
+                var caracterActual = texto[i];
+
+                // 4. Comparar con la lista de números
+                for (var j = 0; j < digitos.length; j++) {
+                    
+                    if (caracterActual === digitos[j]) {
+                        contador++; // ¡Es un número!
+                        break; // Ya lo encontramos, pasamos al siguiente
+                    }
+                    
+                }
+            }
+
+            // 5. Mostrar el resultado
+            document.getElementById("salida").innerText = "Cantidad de dígitos: " + contador;
+        }
+    </script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 6: Mayúsculas Iniciales</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; text-align: center; }
+        textarea { width: 80%; height: 100px; font-size: 18px; padding: 10px; border: 2px solid #E91E63; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; background: #E91E63; color: white; border: none; }
+        .resultado { font-size: 24px; color: #C2185B; margin-top: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h2>6. Palabras con Mayúscula Inicial</h2>
+    <p>Ejemplo: "Hola mundo Bonito" (Debería ser 2)</p>
+    
+    <textarea id="textoEntrada">Hola mundo Bonito</textarea>
+    <br><br>
+    <button onclick="contarMayusculas()">Analizar Mayúsculas</button>
+    
+    <div id="salida" class="resultado">Resultado: 0</div>
+
+    <script>
+        function contarMayusculas() {
+            // 1. Obtener el texto
+            var texto = document.getElementById("textoEntrada").value;
+            
+            // 2. Lista de referencia de letras mayúsculas (incluyendo tildes y Ñ)
+            var mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZÁÉÍÓÚÑ";
+            
+            var contador = 0;
+            var estoyEnPalabra = false; // Bandera para saber si estamos dentro de una palabra
+
+            // 3. Ciclo principal: Recorrer el texto
+            for (var i = 0; i < texto.length; i++) {
+                var letraActual = texto[i];
+
+                // Si es un espacio o salto de línea, ya no estamos en una palabra
+                if (letraActual === " " || letraActual === "\n") {
+                    estoyEnPalabra = false;
+                } 
+                else {
+                    // Si NO es un espacio...
+                    
+                    // Y si la bandera está apagada, significa que ESTA es la PRIMERA letra
+                    if (estoyEnPalabra === false) {
+                        
+                        // Comprobamos si esta primera letra está en la lista de mayúsculas
+                        for (var j = 0; j < mayusculas.length; j++) {
+                            if (letraActual === mayusculas[j]) {
+                                contador++; // ¡Es mayúscula inicial!
+                                break;      // Dejamos de buscar en la lista de mayúsculas
+                            }
+                        }
+
+                        // Importante: Encendemos la bandera para no revisar las siguientes letras de esta palabra
+                        estoyEnPalabra = true;
+                    }
+                }
+            }
+
+            // 4. Mostrar el resultado
+            document.getElementById("salida").innerText = "Palabras con mayúscula inicial: " + contador;
+        }
+    </script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 7: Minúsculas Iniciales</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; text-align: center; }
+        textarea { width: 80%; height: 100px; font-size: 18px; padding: 10px; border: 2px solid #4CAF50; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; background: #4CAF50; color: white; border: none; }
+        .resultado { font-size: 24px; color: #2E7D32; margin-top: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h2>7. Palabras con Minúscula Inicial</h2>
+    <p>Ejemplo: "hola Mundo bonito" (Debería ser 2)</p>
+    
+    <textarea id="textoInput">hola Mundo bonito</textarea>
+    <br><br>
+    <button onclick="contarMinusculas()">Analizar Minúsculas</button>
+    
+    <div id="salida" class="resultado">Resultado: 0</div>
+
+    <script>
+        function contarMinusculas() {
+            // 1. Obtener el texto
+            var texto = document.getElementById("textoInput").value;
+            
+            // 2. Lista de referencia de letras MINÚSCULAS (incluyendo tildes y ñ)
+            var minusculas = "abcdefghijklmnñopqrstuvwxyzáéíóúü";
+            
+            var contador = 0;
+            var estoyEnPalabra = false; // Bandera
+
+            // 3. Recorrer el texto
+            for (var i = 0; i < texto.length; i++) {
+                var letraActual = texto[i];
+
+                // Si encontramos un espacio, "apagamos" la bandera
+                // (significa que la palabra terminó y estamos listos para la siguiente)
+                if (letraActual === " " || letraActual === "\n") {
+                    estoyEnPalabra = false;
+                } 
+                else {
+                    // Si NO es espacio...
+                    
+                    // Y si la bandera está apagada, ¡es el inicio de una nueva palabra!
+                    if (estoyEnPalabra === false) {
+                        
+                        // Comprobamos si esta primera letra está en la lista de minúsculas
+                        for (var j = 0; j < minusculas.length; j++) {
+                            if (letraActual === minusculas[j]) {
+                                contador++; // ¡Es minúscula inicial!
+                                break;      // Dejamos de buscar en la lista
+                            }
+                        }
+
+                        // Encendemos la bandera para ignorar el resto de letras de esta palabra
+                        estoyEnPalabra = true;
+                    }
+                }
+            }
+
+            // 4. Mostrar resultado
+            document.getElementById("salida").innerText = "Palabras con minúscula inicial: " + contador;
+        }
+    </script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 8: Párrafos</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; text-align: center; }
+        textarea { width: 80%; height: 150px; font-size: 18px; padding: 10px; border: 2px solid #9C27B0; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; background: #9C27B0; color: white; border: none; }
+        .resultado { font-size: 24px; color: #7B1FA2; margin-top: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h2>8. Contar Párrafos</h2>
+    <p>Escribe varias líneas usando la tecla ENTER.</p>
+    
+    <textarea id="textoParrafos">Hola mundo
+Esto es un segundo párrafo
+Y aquí un tercero.</textarea>
+    <br><br>
+    <button onclick="contarParrafos()">Contar Párrafos</button>
+    
+    <div id="salida" class="resultado">Resultado: 0</div>
+
+    <script>
+        function contarParrafos() {
+            // 1. Obtener el texto
+            var texto = document.getElementById("textoParrafos").value;
+            
+            var contador = 0;
+
+            // 2
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Invertir Texto (Corrección)</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; text-align: center; }
+        textarea { width: 80%; height: 100px; font-size: 20px; padding: 10px; border: 2px solid red; }
+        button { padding: 15px 30px; font-size: 18px; cursor: pointer; background: red; color: white; border: none; }
+        #resultado { font-size: 30px; color: darkred; margin-top: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>Ejercicio 9: Invertir Texto</h1>
+    <p>Escribe "Hola" y pulsa el botón.</p>
+
+    <textarea id="cajaEntrada">Hola</textarea>
+    <br><br>
+    
+    <button onclick="probarInvertir()">INVERTIR AHORA</button>
+
+    <div id="resultado">Aquí saldrá el resultado</div>
+
+    <script>
+        function probarInvertir() {
+            // 1. Obtener el texto
+            var texto = document.getElementById("cajaEntrada").value;
+            
+            // Variable vacía para guardar el resultado
+            var resultado = "";
+
+            // 2. EL CICLO INVERSO (Revisión paso a paso)
+            // i empieza en la última letra: (texto.length - 1)
+            // i debe llegar hasta la primera letra: (i >= 0)
+            // i va retrocediendo: (i--)
+            
+            for (var i = texto.length - 1; i >= 0; i--) {
+                
+                var letraActual = texto[i];
+                
+                // Pegamos la letra al resultado
+                resultado = resultado + letraActual;
+            }
+
+            // 3. Mostrar resultado en pantalla
+            document.getElementById("resultado").innerText = resultado;
+
+            // 4. Mostrar alerta (para confirmar que funciona)
+            alert("Texto original: " + texto + "\nTexto invertido: " + resultado);
+        }
+    </script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analizador de Texto Manual</title>
+    <style>
+        /* Diseño básico para simular un editor */
+        body { font-family: sans-serif; max-width: 600px; margin: 2rem auto; padding: 0 1rem; background-color: #f4f4f9; }
+        .contenedor { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #333; }
+        
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+            box-sizing: border-box; /* Para que el padding no rompa el ancho */
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover { background-color: #0056b3; }
+
+        .resultados {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+        }
+        .dato { font-weight: bold; color: #007BFF; }
+    </style>
+</head>
+<body>
+
+<div class="contenedor">
+    <h2>Analizador de Texto</h2>
+    <p>Escribe tu texto abajo y presiona analizar:</p>
+    
+    <textarea id="entradaTexto" placeholder="Hola mundo. Esto es una prueba..."></textarea>
+    
+    <button onclick="procesarTexto()">Analizar Texto</button>
+
+    <div class="resultados">
+        <p>Total de Caracteres: <span id="resCaracteres" class="dato">0</span></p>
+        <p>Total de Palabras: <span id="resPalabras" class="dato">0</span></p>
+        <p>Total de Oraciones: <span id="resOraciones" class="dato">0</span></p>
+    </div>
+</div>
+
+<script>
+    function procesarTexto() {
+        // 1. Obtener el valor del textarea
+        // Usamos .value para sacar el string crudo
+        var texto = document.getElementById("entradaTexto").value;
+
+        // 2. Inicializar contadores
+        var contadorCaracteres = texto.length; // Permitido: .length
+        var contadorPalabras = 0;
+        var contadorOraciones = 0;
+
+        // Bandera para saber si estamos recorriendo una palabra
+        var enPalabra = false; 
+
+        // 3. CICLO PRINCIPAL (Recorrer el texto caracter por caracter)
+        for (var i = 0; i < texto.length; i++) {
+            var caracter = texto[i];
+
+            // --- LÓGICA DE PALABRAS ---
+            // Si el caracter NO es un espacio y NO es un salto de línea
+            if (caracter !== ' ' && caracter !== '\n') {
+                // Si la bandera estaba en falso, significa que empieza una palabra nueva
+                if (enPalabra === false) {
+                    contadorPalabras++; // Sumamos 1 palabra
+                    enPalabra = true;   // Activamos la bandera
+                }
+            } else {
+                // Si encontramos un espacio, apagamos la bandera
+                enPalabra = false;
+            }
+
+            // --- LÓGICA DE ORACIONES ---
+            // Detectamos final de oración por puntuación
+            if (caracter === '.' || caracter === '!' || caracter === '?') {
+                contadorOraciones++;
+            }
+        }
+
+        // 4. Mostrar resultados en el HTML
+        // Usamos .innerText para cambiar el número visible
+        document.getElementById("resCaracteres").innerText = contadorCaracteres;
+        document.getElementById("resPalabras").innerText = contadorPalabras;
+        document.getElementById("resOraciones").innerText = contadorOraciones;
+    }
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscador Manual de Texto</title>
+    <style>
+        /* Estilos previos mantenidos */
+        body { font-family: sans-serif; max-width: 600px; margin: 2rem auto; padding: 0 1rem; background-color: #f4f4f9; }
+        .contenedor { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        textarea { width: 100%; height: 100px; padding: 10px; margin-bottom: 10px; box-sizing: border-box;}
+        
+        /* Estilos para la sección de búsqueda */
+        .panel-busqueda {
+            background-color: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            border: 1px solid #90caf9;
+        }
+        input[type="text"] {
+            width: 60%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            padding: 8px 15px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        #resultadoBusqueda {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .exito { color: green; }
+        .fallo { color: red; }
+    </style>
+</head>
+<body>
+
+<div class="contenedor">
+    <h2>Editor y Buscador</h2>
+    
+    <textarea id="entradaTexto" placeholder="Escribe aquí el texto principal (ej: Me gusta programar en JavaScript)"></textarea>
+    
+    <div class="panel-busqueda">
+        <label>Buscar palabra:</label><br>
+        <input type="text" id="inputBuscar" placeholder="Ej: programar">
+        <button onclick="buscarPalabraManual()">Buscar</button>
+        
+        <p id="resultadoBusqueda"></p>
+    </div>
+
+</div>
+
+<script>
+    function buscarPalabraManual() {
+        // 1. Obtener los valores
+        var texto = document.getElementById("entradaTexto").value;
+        var palabra = document.getElementById("inputBuscar").value;
+        var resultadoEl = document.getElementById("resultadoBusqueda");
+
+        // Validación básica: si no hay palabra, no buscamos
+        if (palabra.length === 0) {
+            resultadoEl.innerText = "Por favor escribe una palabra para buscar.";
+            resultadoEl.className = "fallo";
+            return;
+        }
+
+        var encontrada = false;
+
+        // 2. CICLO PRINCIPAL (i)
+        // Recorremos el texto hasta donde quepa la palabra
+        // (texto.length - palabra.length) evita errores al final
+        for (var i = 0; i <= texto.length - palabra.length; i++) {
+            
+            var coincidencia = true;
+
+            // 3. CICLO SECUNDARIO (j) - Compara la palabra
+            // Verificamos si la palabra encaja empezando en la posición 'i'
+            for (var j = 0; j < palabra.length; j++) {
+                // Comparamos el caracter del texto (i + j) con el de
+
+                <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador de Caracteres</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 2rem auto; padding: 0 1rem; background-color: #f4f4f9; }
+        .contenedor { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        textarea { width: 100%; height: 100px; padding: 10px; margin-bottom: 10px; box-sizing: border-box; }
+        
+        /* Estilo para la zona de contar carácter */
+        .panel-contador {
+            background-color: #e8f5e9; /* Verde suave */
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #a5d6a7;
+            margin-top: 15px;
+        }
+        .input-corto { width: 50px; text-align: center; padding: 5px; font-size: 18px;}
+        button { padding: 8px 15px; cursor: pointer; background-color: #28a745; color: white; border: none; border-radius: 4px;}
+        button:hover { background-color: #218838; }
+        
+        #resultadoConteo { font-weight: bold; margin-top: 10px; color: #2e7d32;}
+    </style>
+</head>
+<body>
+
+<div class="contenedor">
+    <h2>Contador de Frecuencia</h2>
+    
+    <label>Texto Principal:</label>
+    <textarea id="entradaTexto" placeholder="Escribe aquí... (Ej: Hola mundo)"></textarea>
+    
+    <div class="panel-contador">
+        <label>¿Qué carácter quieres contar?</label><br><br>
+        <input type="text" id="inputCaracter" class="input-corto" maxlength="1" placeholder="o">
+        <button onclick="contarOcurrencias()">Contar</button>
+        
+        <p id="resultadoConteo"></p>
+    </div>
+</div>
+
+<script>
+    function contarOcurrencias() {
+        // 1. Obtener los valores
+        var texto = document.getElementById("entradaTexto").value;
+        var caracterBuscado = document.getElementById("inputCaracter").value;
+        var salida = document.getElementById("resultadoConteo");
+
+        // Validación: Asegurarnos de que hay un carácter para buscar
+        if (caracterBuscado.length === 0) {
+            salida.innerText = "Por favor, escribe un carácter.";
+            salida.style.color = "red";
+            return;
+        }
+
+        // 2. Inicializar acumulador
+        var contador = 0;
+
+        // 3. CICLO: Recorrer todo el texto
+        for (var i = 0; i < texto.length; i++) {
+            
+            // 4. CONDICIONAL: Comparación estricta
+            // texto[i] es la letra actual del ciclo
+            if (texto[i] === caracterBuscado) {
+                contador++; // Aumentamos la cuenta
+            }
+        }
+
+        // 5. Mostrar Resultado
+        salida.innerText = "El carácter '" + caracterBuscado + "' aparece " + contador + " veces.";
+        salida.style.color = "#2e7d32"; // Restaurar color verde
+    }
+</script>
+
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contar Posiciones Pares</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 2rem auto; padding: 0 1rem; background-color: #f4f4f9; }
+        .contenedor { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        textarea { width: 100%; height: 100px; padding: 10px; margin-bottom: 10px; box-sizing: border-box; }
+        
+        button { 
+            padding: 10px 20px; 
+            background-color: #6f42c1; /* Color morado para variar */
+            color: white; 
+            border: none; 
+            border-radius: 4px; 
+            cursor: pointer; 
+            font-size: 16px;
+        }
+        button:hover { background-color: #5a32a3; }
+
+        .resultado {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #f3e5f5;
+            border: 1px solid #e1bee7;
+            border-radius: 4px;
+            font-weight: bold;
+            color: #4a148c;
+        }
+    </style>
+</head>
+<body>
+
+<div class="contenedor">
+    <h2>Posiciones Pares</h2>
+    <p>Cuenta los caracteres en los índices 0, 2, 4, 6...</p>
+    
+    <textarea id="entradaTexto" placeholder="Ej: Hola (H=0, o=1, l=2, a=3)"></textarea>
+    
+    <button onclick="contarPares()">Contar Pares</button>
+    
+    <div id="salidaResultado" class="resultado" style="display:none;"></div>
+</div>
+
+<script>
+    function contarPares() {
+        // 1. Obtener el texto
+        var texto = document.getElementById("entradaTexto").value;
+        
+        // 2. Inicializar contador
+        var contadorPares = 0;
+        
+        // Variable opcional para visualizar qué letras sumamos (para depuración)
+        // var letrasEncontradas = ""; 
+
+        // 3. CICLO: Recorremos todo el texto
+        for (var i = 0; i < texto.length; i++) {
+            
+            // 4. CONDICIÓN: ¿Es el índice 'i' un número par?
+            // El operador % devuelve el resto de la división.
+            // 0 % 2 = 0 (Par)
+            // 1 % 2 = 1 (Impar)
+            // 2 % 2 = 0 (Par)
+            if (i % 2 === 0) {
+                contadorPares++;
+                // letrasEncontradas += texto[i] + " "; // Descomentar para ver las letras
+            }
+        }
+
+        // 5. Mostrar resultado
+        var divSalida = document.getElementById("salidaResultado");
+        divSalida.style.display = "block"; // Hacer visible la caja
+        divSalida.innerText = "Caracteres en posiciones pares: " + contadorPares;
+    }
+</script>
+
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contar Posiciones Impares</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 2rem auto; padding: 0 1rem; background-color: #fdfefe; }
+        .contenedor { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); border-top: 5px solid #ff9800; }
+        
+        textarea { 
+            width: 100%; 
+            height: 100px; 
+            padding: 10px; 
+            margin-bottom: 10px; 
+            box-sizing: border-box; 
+            border: 1px solid #ffcc80;
+        }
+        
+        button { 
+            padding: 10px 20px; 
+            background-color: #ff9800; /* Naranja */
+            color: white; 
+            border: none; 
+            border-radius: 4px; 
+            cursor: pointer; 
+            font-size: 16px;
+            font-weight: bold;
+        }
+        button:hover { background-color: #f57c00; }
+
+        .resultado {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #fff3e0;
+            border: 1px solid #ffe0b2;
+            border-radius: 4px;
+            color: #e65100;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="contenedor">
+    <h2>Posiciones Impares</h2>
+    <p>Cuenta los caracteres en los índices 1, 3, 5, 7...</p>
+    
+    <textarea id="entradaTexto" placeholder="Ej: Hola (o=1, a=3)"></textarea>
+    
+    <button onclick="contarImpares()">Contar Impares</button>
+    
+    <div id="salidaResultado" class="resultado" style="display:none;"></div>
+</div>
+
+<script>
+    function contarImpares() {
+        // 1. Obtener el texto
+        var texto = document.getElementById("entradaTexto").value;
+        
+        // 2. Inicializar contador
+        var contadorImpares = 0;
+
+        // 3. CICLO: Recorremos todo el texto
+        for (var i = 0; i < texto.length; i++) {
+            
+            // 4. CONDICIÓN: ¿Es el índice 'i' impar?
+            // Un número es impar si al dividirlo por 2, el resto NO es 0.
+            // Ejemplo: 3 / 2 = 1 y sobra 1.
+            if (i % 2 !== 0) {
+                contadorImpares++;
+            }
+        }
+
+        // 5. Mostrar resultado
+        var divSalida = document.getElementById("salidaResultado");
+        divSalida.style.display = "block"; 
+        divSalida.innerText = "Caracteres en posiciones impares: " + contadorImpares;
+    }
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concatenar Texto</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: 2rem auto; padding: 0 1rem; background-color: #e0f7fa; }
+        .contenedor { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 5px solid #00acc1; }
+        
+        textarea { 
+            width: 100%; 
+            height: 80px; 
+            padding: 10px; 
+            margin-bottom: 10px; 
+            box-sizing: border-box; 
+            border: 1px solid #b2ebf2;
+            border-radius: 4px;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #b2ebf2;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        button { 
+            width: 100%;
+            padding: 12px; 
+            background-color: #00acc1; /* Cyan oscuro */
+            color: white; 
+            border: none; 
+            border-radius: 4px; 
+            cursor: pointer; 
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        button:hover { background-color: #00838f; }
+
+        .panel-resultados {
+            margin-top: 20px;
+            display: none; /* Oculto hasta que se pulse el botón */
+        }
+
+        .caja-resultado {
+            background-color: #f0f4c3;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 5px solid #cddc39;
+            border-radius: 4px;
+        }
+        
+        .etiqueta { font-weight: bold; color: #555; display: block; margin-bottom: 5px;}
+        .valor { color: #333; font-style: italic; }
+    </style>
+</head>
+<body>
+
+<div class="contenedor">
+    <h2>Añadir Fragmentos</h2>
+    <p>Concatena un texto al principio y al final.</p>
+    
+    <label class="etiqueta">Texto Principal:</label>
+    <textarea id="textoPrincipal" placeholder="Ej: Aprender programación"></textarea>
+    
+    <label class="etiqueta">Fragmento a añadir:</label>
+    <input type="text" id="fragmento" placeholder="Ej: Hoy">
+    
+    <button onclick="concatenarTexto()">Unir Textos</button>
+    
+    <div id="panelResultados" class="panel-resultados">
+        <div class="caja-resultado">
+            <span class="etiqueta">Al Inicio:</span>
+            <span id="salidaInicio" class="valor"></span>
+        </div>
+
+        <div class="caja-resultado">
+            <span class="etiqueta">Al Final:</span>
+            <span id="salidaFinal" class="valor"></span>
+        </div>
+    </div>
+</div>
+
+<script>
+    function concatenarTexto() {
+        // 1. Obtener los valores
+        var texto = document.getElementById("textoPrincipal").value;
+        var frag = document.getElementById("fragmento").value;
+        
+        // Validación simple: si falta algún texto, avisar o usar cadena vacía
+        if(texto === "" || frag === "") {
+            alert("Por favor completa ambos campos");
+            return;
+        }
+
+        // 2. LÓGICA DE CONCATENACIÓN
+        // El operador '+' une cadenas.
+        // Añadimos ' ' (espacio) manual para que no queden pegados.
+        
+        // Opción A: Fragmento + Espacio + Texto
+        var resultadoInicio = frag + " " + texto;
+
+        // Opción B: Texto + Espacio + Fragmento
+        var resultadoFinal = texto + " " + frag;
+
+        // 3. Mostrar resultados
+        document.getElementById("salidaInicio").innerText = resultadoInicio;
+        document.getElementById("salidaFinal").innerText = resultadoFinal;
+        
+        // Hacemos visible el panel
+        document.getElementById("panelResultados").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
